@@ -1,6 +1,8 @@
 alias oa='eza -a --group-directories-first'
 alias o='eza --group-directories-first'
 alias oo='eza -l --group-directories-first'
+alias jt='jj show --summary'
+alias jm='jj commit -m'
 
 set -gx STARSHIP_LOG error
 set -gx COLORTERM truecolor
