@@ -3,6 +3,7 @@ alias o='eza --group-directories-first'
 alias oo='eza -l --group-directories-first'
 alias jt='jj show --summary'
 alias jm='jj commit -m'
+abbr ask 'pi --offline --model cerebras/zai-glm-4.7 -p'
 
 set -gx STARSHIP_LOG error
 set -gx COLORTERM truecolor

@@ -1,1 +1,4 @@
 theme = "carbon"
+
+[keys.insert]
+j = { b = "normal_mode" }
