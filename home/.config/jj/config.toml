@@ -13,3 +13,6 @@ diff-formatter = ["delta_jj.sh", "--diff-so-fancy", "--file-transformation", 's:
 
 [git]
 private-commits = '''description(glob:'private:*') | description(glob:'DONOTMERGE*')'''
+
+[revsets]
+bookmark-advance-to = "@-"
