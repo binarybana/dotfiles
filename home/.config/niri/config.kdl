@@ -3,6 +3,8 @@
 // Check the wiki for a full description of the configuration:
 // https://yalter.github.io/niri/Configuration:-Introduction
 
+include "dms/input.kdl"
+
 // Input device configuration.
 // Find the full list of options on the wiki:
 // https://yalter.github.io/niri/Configuration:-Input
@@ -15,8 +17,9 @@ input {
             // For example:
             // layout "us,ru"
             // options "grp:win_space_toggle,compose:ralt,ctrl:nocaps"
-            layout "us"
-            variant "dvorak"
+            // Dvorak by default; Ctrl+Super+Space toggles to/from US QWERTY.
+            layout "us,us"
+            variant "dvorak,"
             options "ctrl:nocaps"
             
 
@@ -600,7 +603,7 @@ binds {
     // a matching layout switch hotkey configured in xkb options above.
     // Having both at once on the same hotkey will break the switching,
     // since it will switch twice upon pressing the hotkey (once by xkb, once by niri).
-    // Mod+Space       { switch-layout "next"; }
+    Ctrl+Super+Space hotkey-overlay-title="Toggle Dvorak / US QWERTY" { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
 
     Print { screenshot; }

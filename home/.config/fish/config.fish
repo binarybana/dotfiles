@@ -3,13 +3,19 @@ alias o='eza --group-directories-first'
 alias oo='eza -l --group-directories-first'
 alias jt='jj show --summary'
 alias jm='jj commit -m'
-abbr ask 'pi --offline --model cerebras/zai-glm-4.7 -p'
+abbr ask 'pi --offline --provider grout --model grout -p'
+abbr -a os 'openshell sandbox'
 
 set -gx STARSHIP_LOG error
 set -gx COLORTERM truecolor
 set -gx LANG en_US.UTF-8
 set -gx LC_ALL en_US.UTF-8
 set -gx LC_CTYPE en_US.UTF-8
+set -gx GONDOLIN_VMM krun
+
+# Use 1Password's SSH agent as the default agent (authoritative).
+# See ~/.ssh/config (Host * -> IdentityAgent) which enforces the same.
+set -gx SSH_AUTH_SOCK $HOME/.1password/agent.sock
 
 function is_nv
     if test -e /home/scratch.svc_compute_arch
@@ -24,6 +30,9 @@ set -px PATH ~/.cargo/bin ~/.local/bin ~/bin /opt/homebrew/bin
 
 if status is-interactive
     # Commands to run in interactive sessions can go here
+    if command -q openshell
+        openshell completions fish | source
+    end
     ~/.local/bin/mise activate fish | source
     starship init fish | source
     direnv hook fish | source
