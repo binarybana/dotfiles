@@ -1,0 +1,31 @@
+[tools]
+atuin = "latest"
+direnv = "latest"
+eza = "latest"
+helix = "latest"
+starship = "latest"
+zellij = "latest"
+ripgrep = "latest"
+jj = "latest"
+delta = "latest"
+bun = "latest"
+gh = "latest"
+uv = "latest"
+bat = "latest"
+codex = "latest"
+"llama.cpp" = { version = "latest", version_prefix = "b" }
+fd = "latest"
+"github:wild-linker/wild" = "latest"
+age = "latest"
+just = "latest"
+buck2 = { version = "latest", prerelease = true }
+tokei = "latest"
+hub = "latest"
+node = "22"
+hyperfine = "latest"
+gcloud = "latest"
+bazelisk = "latest"
+
+[settings]
+# Ignore releases from the last 7 days
+minimum_release_age = "7d"

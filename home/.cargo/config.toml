@@ -1,0 +1,7 @@
+[target.x86_64-unknown-linux-gnu]
+linker = "clang"
+rustflags = ["-Clink-arg=--ld-path=wild"]
+
+# Ignore crates published in the last 7 days (needs cargo 1.100+)
+[registry]
+global-min-publish-age = "7 days"
