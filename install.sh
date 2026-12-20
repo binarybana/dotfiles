@@ -87,7 +87,8 @@ $HOME/.cargo/bin/cargo-binstall --no-confirm \
 curl -sS https://starship.rs/install.sh | sh -s -- --yes
 
 mkdir -p $HOME/.ssh/config.d
-cp $HOME/.homesick/repos/dotfiles/home/.sshconfig $HOME/.ssh/config
+# Only on a fresh machine: later, ~/.ssh/config links into dotfiles-private
+[ -e $HOME/.ssh/config ] || cp $HOME/.homesick/repos/dotfiles/home/.sshconfig $HOME/.ssh/config
 
 set +x
 echo "binarybana/dotfiles: Now run ./$HOME/.homesick/repos/dotfiles/install_interactive.sh"

@@ -5,7 +5,15 @@
 1. Install 1Password, then turn on its SSH agent and CLI integration
    (Settings → Developer).
 2. Run `./install.sh`, then `mise install`.
-3. Clone the private dotfiles with homeshick and follow the checklist there.
+3. Pull in the private dotfiles (1Password's SSH agent must be running):
+
+   ```
+   export SSH_AUTH_SOCK=~/.1password/agent.sock
+   homeshick clone git@github.com:binarybana/dotfiles-private.git
+   homeshick link -f dotfiles-private
+   ```
+
+   Then follow the checklist in its README.
 
 ## Package cooldowns
 
@@ -14,7 +22,7 @@ anything published in the last 7 days.
 
 | Tool  | File                         | Needs       |
 |-------|------------------------------|-------------|
-| npm   | `.npmrc`                     | npm 11.10+  |
+| npm   | `.npmrc` (in dotfiles-private) | npm 11.10+  |
 | Bun   | `.bunfig.toml`               |             |
 | uv    | `.config/uv/uv.toml`         |             |
 | cargo | `.cargo/config.toml`         | cargo 1.100+ |
@@ -28,8 +36,8 @@ anything published in the last 7 days.
 ## Secrets
 
 This repo is public. Never put API keys in env files, shell config or this repo;
-use `op://` references. `npm login` writes a token to `~/.npmrc`, which is linked
-here, so use a project-level `.npmrc` or an env var instead. Before pushing:
+use `op://` references. `~/.npmrc` lives in dotfiles-private because `npm login`
+writes tokens into it. Before pushing:
 
 ```
 mise x gitleaks -- gitleaks git
